@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Login - QR Attendance{% endblock %}
+
+{% block auth_content %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center"
+     style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #7209b7 100%);">
+  <div class="card border-0 shadow-lg" style="width:420px; border-radius:20px; overflow:hidden;">
+    <div class="text-center p-4 text-white"
+         style="background: linear-gradient(135deg, #4361ee, #7209b7);">
+      <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
+           style="width:70px;height:70px;background:rgba(255,255,255,.2);font-size:2rem;">
+        <i class="fas fa-qrcode"></i>
+      </div>
+      <h4 class="fw-bold mb-1">QR Attendance System</h4>
+      <small class="opacity-75">School Attendance Management</small>
+    </div>
+    <div class="card-body p-4">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} py-2">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="POST">
+        <div class="mb-4">
+          <label class="form-label fw-semibold text-muted small">ADMIN PASSWORD</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0">
+              <i class="fas fa-lock text-muted"></i>
+            </span>
+            <input type="password" name="password" class="form-control border-start-0 ps-0"
+                   placeholder="Enter password" required autofocus
+                   style="border-radius: 0 8px 8px 0;">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold"
+                style="border-radius:10px; background: linear-gradient(135deg, #4361ee, #7209b7); border: none;">
+          <i class="fas fa-sign-in-alt me-2"></i>Sign In
+        </button>
+      </form>
+      <p class="text-center text-muted small mt-3 mb-0">
+        <i class="fas fa-info-circle me-1"></i>Default password: <code>password</code>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

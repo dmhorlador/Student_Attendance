@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Add Student{% endblock %}
+{% block page_title %}Add Student{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="content-card card">
+      <div class="card-header">
+        <i class="fas fa-user-plus me-2 text-primary"></i>New Student Registration
+      </div>
+      <div class="card-body p-4">
+        <form method="POST">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Student ID *</label>
+              <input type="text" name="student_id" class="form-control" placeholder="e.g. 2024-0001" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Full Name *</label>
+              <input type="text" name="name" class="form-control" placeholder="Juan Dela Cruz" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Email *</label>
+              <input type="email" name="email" class="form-control" placeholder="student@school.edu" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Course *</label>
+              <select name="course" class="form-select" required>
+                <option value="">Select course...</option>
+                <option>BSCS</option>
+                <option>BSIT</option>
+                <option>BSECE</option>
+                <option>BSEE</option>
+                <option>BSME</option>
+                <option>BSCE</option>
+                <option>BSN</option>
+                <option>BSBA</option>
+                <option>BSED</option>
+                <option>AB English</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Year Level *</label>
+              <select name="year_level" class="form-select" required>
+                <option value="">Select year...</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+                <option>5th Year</option>
+              </select>
+            </div>
+          </div>
+          <div class="alert alert-info mt-4 py-2">
+            <i class="fas fa-info-circle me-2"></i>
+            A QR code will be automatically generated for this student upon saving.
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="fas fa-save me-2"></i>Register Student
+            </button>
+            <a href="{{ url_for('students') }}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

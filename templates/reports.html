@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Reports - QR Attendance{% endblock %}
+{% block page_title %}Attendance Reports{% endblock %}
+
+{% block content %}
+<div class="content-card card mb-4">
+  <div class="card-header">
+    <i class="fas fa-chart-bar me-2 text-primary"></i>Student Attendance Report
+  </div>
+  <div class="card-body p-4">
+    <form method="GET" class="row g-3">
+      <div class="col-md-5">
+        <label class="form-label fw-semibold">Student</label>
+        <select name="student_id" class="form-select">
+          <option value="">Select student...</option>
+          {% for s in students %}
+          <option value="{{ s.id }}" {% if selected_student == s.id %}selected{% endif %}>
+            {{ s.name }} ({{ s.student_id }})
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label fw-semibold">Subject</label>
+        <select name="subject_id" class="form-select">
+          <option value="">Select subject...</option>
+          {% for s in subjects %}
+          <option value="{{ s.id }}" {% if selected_subject == s.id %}selected{% endif %}>
+            {{ s.code }} — {{ s.name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Generate</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if summary %}
+<!-- Stats -->
+<div class="row g-4 mb-4">
+  <div class="col-sm-4">
+    <div class="card stat-card p-4 text-center">
+      <div class="stat-icon mx-auto mb-2" style="background: linear-gradient(135deg,#4361ee,#7209b7);">
+        <i class="fas fa-calendar-check"></i>
+      </div>
+      <h3 class="fw-bold mb-0">{{ summary.total }}</h3>
+      <small class="text-muted">Total Sessions</small>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card stat-card p-4 text-center">
+      <div class="stat-icon mx-auto mb-2" style="background: linear-gradient(135deg,#0ead69,#05c46b);">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3 class="fw-bold mb-0">{{ summary.present }}</h3>
+      <small class="text-muted">Days Present</small>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card stat-card p-4 text-center">
+      <div class="stat-icon mx-auto mb-2" style="background: linear-gradient(135deg,#f72585,#b5179e);">
+        <i class="fas fa-percentage"></i>
+      </div>
+      <h3 class="fw-bold mb-0">{{ summary.rate }}%</h3>
+      <small class="text-muted">Attendance Rate</small>
+    </div>
+  </div>
+</div>
+
+<!-- Progress bar -->
+<div class="content-card card mb-4 p-4">
+  <div class="d-flex justify-content-between mb-2">
+    <span class="fw-semibold">Attendance Rate</span>
+    <span class="fw-bold {% if summary.rate >= 75 %}text-success{% elif summary.rate >= 60 %}text-warning{% else %}text-danger{% endif %}">
+      {{ summary.rate }}%
+    </span>
+  </div>
+  <div class="progress" style="height: 12px; border-radius: 6px;">
+    <div class="progress-bar {% if summary.rate >= 75 %}bg-success{% elif summary.rate >= 60 %}bg-warning{% else %}bg-danger{% endif %}"
+         role="progressbar" style="width: {{ summary.rate }}%; border-radius: 6px;"
+         aria-valuenow="{{ summary.rate }}" aria-valuemin="0" aria-valuemax="100"></div>
+  </div>
+  {% if summary.rate < 75 %}
+  <small class="text-danger mt-1 d-block"><i class="fas fa-exclamation-triangle me-1"></i>Below 75% attendance threshold!</small>
+  {% elif summary.rate >= 90 %}
+  <small class="text-success mt-1 d-block"><i class="fas fa-star me-1"></i>Excellent attendance!</small>
+  {% endif %}
+</div>
+
+<!-- Detailed records -->
+<div class="content-card card">
+  <div class="card-header"><i class="fas fa-table me-2 text-primary"></i>Detailed Records</div>
+  <div class="card-body p-0">
+    {% if summary.records %}
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-4">#</th>
+            <th>Date</th>
+            <th>Day</th>
+            <th>Time In</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in summary.records %}
+          <tr>
+            <td class="ps-4 text-muted">{{ loop.index }}</td>
+            <td>{{ r.date.strftime('%B %d, %Y') }}</td>
+            <td class="text-muted">{{ r.date.strftime('%A') }}</td>
+            <td class="text-muted">{{ r.time_in.strftime('%I:%M %p') }}</td>
+            <td>
+              <span class="badge rounded-pill px-3
+                {% if r.status == 'Present' %}badge-present
+                {% elif r.status == 'Late' %}badge-late
+                {% else %}badge-absent{% endif %}">
+                {{ r.status }}
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-4 text-muted">No records found.</div>
+    {% endif %}
+  </div>
+</div>
+
+{% elif selected_student and selected_subject %}
+<div class="alert alert-info">
+  <i class="fas fa-info-circle me-2"></i>No attendance records found for this student and subject combination.
+</div>
+{% else %}
+<div class="content-card card p-5 text-center text-muted">
+  <i class="fas fa-chart-pie fa-4x mb-3 opacity-25"></i>
+  <h5>Select a student and subject to generate a report</h5>
+  <p>View attendance history, rates, and detailed records for any student.</p>
+</div>
+{% endif %}
+{% endblock %}

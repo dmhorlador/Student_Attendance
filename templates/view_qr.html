@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}QR Code - {{ student.name }}{% endblock %}
+{% block page_title %}QR Code{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-5 col-md-7">
+    <div class="content-card card text-center">
+      <div class="card-header">
+        <i class="fas fa-qrcode me-2 text-primary"></i>Student QR Code
+      </div>
+      <div class="card-body p-4">
+        <div class="mb-3">
+          <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold mx-auto mb-3"
+               style="width:64px;height:64px;background:linear-gradient(135deg,#4361ee,#7209b7);font-size:1.5rem;">
+            {{ student.name[0] }}
+          </div>
+          <h5 class="fw-bold">{{ student.name }}</h5>
+          <p class="text-muted mb-0">{{ student.student_id }} &bull; {{ student.course }}</p>
+          <small class="text-muted">{{ student.year_level }}</small>
+        </div>
+
+        <div class="p-3 bg-white rounded-3 d-inline-block border mb-4" id="qr-container">
+          {% if student.qr_code_path %}
+          <img src="{{ url_for('static', filename=student.qr_code_path) }}"
+               alt="QR Code" class="img-fluid" style="max-width:220px;" id="qr-img">
+          {% else %}
+          <p class="text-muted">QR code not generated.</p>
+          {% endif %}
+        </div>
+
+        <p class="text-muted small mb-4">
+          <i class="fas fa-info-circle me-1"></i>
+          Present this QR code during class for attendance scanning.
+        </p>
+
+        <div class="d-flex gap-2 justify-content-center">
+          {% if student.qr_code_path %}
+          <a href="{{ url_for('static', filename=student.qr_code_path) }}"
+             download="QR_{{ student.student_id }}.png"
+             class="btn btn-primary">
+            <i class="fas fa-download me-2"></i>Download
+          </a>
+          <button onclick="window.print()" class="btn btn-outline-secondary">
+            <i class="fas fa-print me-2"></i>Print
+          </button>
+          {% endif %}
+          <a href="{{ url_for('students') }}" class="btn btn-outline-secondary">Back</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@media print {
+  .sidebar, .topbar, .btn, .alert { display: none !important; }
+  .main-content { margin-left: 0 !important; }
+}
+</style>
+{% endblock %}
